@@ -27,13 +27,42 @@ object Repo {
     private val yt get() = ServiceList.YouTube
     private val streamCache = ConcurrentHashMap<String, Pair<Long, StreamInfo>>()
 
-    val kiosks = listOf(
-        "trending_music" to "Musik",
-        "trending_gaming" to "Game",
-        "trending_movies_and_shows" to "Film & Acara",
-        "trending_podcasts_episodes" to "Podcast",
-        "live" to "Live"
+    /** Kategori Beranda. "k:" = daftar trending YouTube, "s:" = hasil pencarian. */
+    val homeChips = listOf(
+        "foryou" to "Untukmu",
+        "s:lagu indonesia terbaru" to "Musik",
+        "k:trending_gaming" to "Game",
+        "k:trending_podcasts_episodes" to "Podcast",
+        "s:trailer film terbaru" to "Film",
+        "k:live" to "Live",
+        "s:berita terkini hari ini" to "Berita",
+        "s:resep masakan" to "Masakan",
+        "s:highlight sepak bola" to "Olahraga",
+        "s:video lucu" to "Komedi"
     )
+
+    suspend fun home(key: String): PageResult = when {
+        key.startsWith("k:") -> {
+            val page = try { kiosk(key.removePrefix("k:")) } catch (e: Exception) { PageResult(emptyList(), null) }
+            if (page.items.isNotEmpty()) page
+            else search(homeChips.first { it.first == key }.second + " terbaru", "videos")
+        }
+        key.startsWith("s:") -> search(key.removePrefix("s:"), "videos")
+        else -> forYou()
+    }
+
+    /** Rekomendasi dari video yang terakhir ditonton; jika belum ada riwayat, video populer. */
+    private suspend fun forYou(): PageResult {
+        val recent = Store.history().take(3)
+        for (v in recent) {
+            try {
+                val related = stream(v.url).relatedItems.entries()
+                    .filter { e -> recent.none { it.url == e.url } }
+                if (related.isNotEmpty()) return PageResult(related, null)
+            } catch (_: Exception) { }
+        }
+        return search("video populer indonesia", "videos")
+    }
 
     private fun List<InfoItem>.entries() = mapNotNull { it.toEntry() }
 

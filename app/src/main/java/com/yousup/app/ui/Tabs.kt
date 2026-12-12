@@ -19,8 +19,8 @@ import com.yousup.app.data.Repo
 import com.yousup.app.data.Store
 
 class HomeFragment : FeedFragment() {
-    override val chips = Repo.kiosks
-    override suspend fun load(key: String?) = Repo.kiosk(key ?: Repo.kiosks.first().first)
+    override val chips = Repo.homeChips
+    override suspend fun load(key: String?) = Repo.home(key ?: "foryou")
 }
 
 class ShortsFragment : FeedFragment() {
