@@ -1,0 +1,14 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Kotlin baru diperlukan untuk membaca pustaka NewPipeExtractor terbaru
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+    }
+}
+
+plugins {
+    id("com.android.application") version "9.5.2" apply false
+}
