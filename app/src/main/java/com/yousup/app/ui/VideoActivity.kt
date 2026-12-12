@@ -203,6 +203,7 @@ class VideoActivity : AppCompatActivity() {
     }
 
     private fun setupList() {
+        list.layoutManager = LinearLayoutManager(this)
         details = LayoutInflater.from(this).inflate(R.layout.video_details, list, false)
         adapter = EntryAdapter(Style.ROW, { e, i ->
             val np = PlayerHub.now.value

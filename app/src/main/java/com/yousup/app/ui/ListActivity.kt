@@ -57,6 +57,7 @@ class ListActivity : AppCompatActivity() {
             }
             Actions.menu(this, e, anchor, if (mode == MODE_HISTORY) null else adapter.items, remove)
         }
+        list.layoutManager = LinearLayoutManager(this)
         header = LayoutInflater.from(this).inflate(R.layout.list_header, list, false)
         if (mode != MODE_SUBSCRIPTIONS) adapter.header = header
         header.findViewById<View>(R.id.btnPlayAll).setOnClickListener { playAll(false, false) }

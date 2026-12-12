@@ -46,6 +46,7 @@ class ChannelActivity : AppCompatActivity() {
         list = findViewById(R.id.list)
         refresh = findViewById(R.id.refresh)
         refresh.setColorSchemeResources(R.color.accent)
+        list.layoutManager = LinearLayoutManager(this)
         header = LayoutInflater.from(this).inflate(R.layout.channel_header, list, false)
         adapter = EntryAdapter(Style.ROW, { e, _ -> Actions.open(this, e, null) }) { e, anchor, _ ->
             Actions.menu(this, e, anchor, adapter.items)
