@@ -1,9 +1,11 @@
-name: Build APK
+name: Build Yousup APK
 
 on:
   push:
-    branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -11,26 +13,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ekstrak proyek dari zip
-        run: unzip -o -q BersihTube.zip
-
-      - name: Pasang Java 17
+      - name: Pasang Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Pasang Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: "9.9.1"
 
       - name: Build APK
-        working-directory: BersihTube
         run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Siapkan file APK
+        run: cp app/build/outputs/apk/release/app-release.apk Yousup.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BersihTube-apk
-          path: BersihTube/app/build/outputs/apk/release/*.apk
+          name: Yousup-apk
+          path: Yousup.apk
+
+      - name: Terbitkan ke halaman Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: yousup-latest
+          name: Yousup (versi terbaru)
+          prerelease: false
+          make_latest: true
+          body: |
+            APK Yousup terbaru, dibuat otomatis dari commit ${{ github.sha }}.
+            Unduh **Yousup.apk** di bawah lalu pasang di HP Android.
+          files: Yousup.apk

@@ -1,0 +1,10 @@
+<resources>
+    <color name="accent">#FF1744</color>
+    <color name="bg">#FFFFFFFF</color>
+    <color name="surface">#FFF2F2F2</color>
+    <color name="text">#FF0F0F0F</color>
+    <color name="text2">#FF606060</color>
+    <color name="placeholder">#FFE0E0E0</color>
+    <color name="chip">#FFEDEDED</color>
+    <color name="highlight">#22FF1744</color>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg">#FF0F0F0F</color>
+    <color name="surface">#FF1F1F1F</color>
+    <color name="text">#FFF1F1F1</color>
+    <color name="text2">#FFAAAAAA</color>
+    <color name="placeholder">#FF272727</color>
+    <color name="chip">#FF272727</color>
+    <color name="highlight">#33FF1744</color>
+</resources>

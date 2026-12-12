@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="Tampilan" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="theme"
+            app:title="Tema"
+            app:defaultValue="dark"
+            app:entries="@array/theme_labels"
+            app:entryValues="@array/theme_values"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+        <ListPreference
+            app:key="country"
+            app:title="Negara konten (Beranda)"
+            app:defaultValue="ID"
+            app:entries="@array/country_labels"
+            app:entryValues="@array/country_values"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Pemutaran" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="quality"
+            app:title="Kualitas default (Wi-Fi)"
+            app:defaultValue="720"
+            app:entries="@array/quality_labels"
+            app:entryValues="@array/quality_values"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+        <ListPreference
+            app:key="quality_mobile"
+            app:title="Kualitas default (data seluler)"
+            app:defaultValue="480"
+            app:entries="@array/quality_labels"
+            app:entryValues="@array/quality_values"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="auto_background"
+            app:title="Putar di latar belakang otomatis"
+            app:summary="Suara tetap jalan saat keluar aplikasi atau layar dimatikan"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="autoplay"
+            app:title="Putar otomatis video berikutnya"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="resume"
+            app:title="Lanjutkan dari posisi terakhir"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="gestures"
+            app:title="Geser untuk kecerahan &amp; volume"
+            app:summary="Kiri: kecerahan, kanan: volume"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="overlay"
+            app:title="Izin popup"
+            app:summary="Izinkan tampil di atas aplikasi lain untuk mode popup"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="battery"
+            app:title="Pengaturan baterai"
+            app:summary="Jika suara berhenti sendiri, pilih Baterai → Tidak dibatasi"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Riwayat &amp; privasi" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            app:key="incognito"
+            app:title="Mode penyamaran"
+            app:summary="Tidak menyimpan riwayat tontonan dan pencarian"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="history"
+            app:title="Simpan riwayat tontonan"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="search_history"
+            app:title="Simpan riwayat pencarian"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="clear_history"
+            app:title="Hapus riwayat tontonan"
+            app:iconSpaceReserved="false" />
+        <Preference
+            app:key="clear_search"
+            app:title="Hapus riwayat pencarian"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Tentang" app:iconSpaceReserved="false">
+        <Preference
+            app:key="about"
+            app:title="Yousup"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
