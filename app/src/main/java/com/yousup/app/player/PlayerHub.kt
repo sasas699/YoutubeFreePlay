@@ -237,7 +237,8 @@ object PlayerHub {
                 addRelated(info)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
+                android.util.Log.e("Yousup", "load", e)
                 now.value = NowPlaying(video, null, false, friendlyError(e))
             }
         }
@@ -267,7 +268,7 @@ object PlayerHub {
         now.value = np.copy(loading = false, error = "Gagal memutar video. Coba lagi.")
     }
 
-    private fun friendlyError(e: Exception): String {
+    private fun friendlyError(e: Throwable): String {
         val n = e.javaClass.simpleName
         return when {
             n.contains("AgeRestricted") -> "Video ini dibatasi usia."
@@ -276,7 +277,7 @@ object PlayerHub {
             n.contains("ReCaptcha") -> "YouTube meminta verifikasi. Coba lagi nanti."
             n.contains("Unavailable") || n.contains("ContentNotAvailable") -> "Video tidak tersedia."
             e is java.io.IOException -> "Tidak ada koneksi internet."
-            else -> "Gagal memuat video: " + (e.message ?: n)
+            else -> "Gagal memuat video:\n$n: ${e.message ?: ""}".take(300)
         }
     }
 

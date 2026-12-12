@@ -12,6 +12,18 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            try {
+                val sw = java.io.StringWriter()
+                e.printStackTrace(java.io.PrintWriter(sw))
+                java.io.File(filesDir, "crash.txt").writeText(
+                    "Yousup ${BuildConfig.VERSION_NAME} • Android ${android.os.Build.VERSION.RELEASE} • ${android.os.Build.MODEL}\n" +
+                        "Thread: ${t.name}\n\n" + sw.toString().take(6000)
+                )
+            } catch (_: Throwable) { }
+            previous?.uncaughtException(t, e)
+        }
         Store.init(this)
         applyTheme()
         NewPipe.init(OkDownloader, Localization("id", "ID"), ContentCountry(Store.country))

@@ -74,6 +74,32 @@ class MainActivity : AppCompatActivity() {
         })
 
         if (savedInstanceState == null) handleIntent(intent)
+        showLastCrash()
+    }
+
+    private fun showLastCrash() {
+        val f = java.io.File(filesDir, "crash.txt")
+        if (!f.exists()) return
+        val text = f.readText()
+        f.delete()
+        val tv = TextView(this).apply {
+            this.text = text
+            textSize = 11f
+            setTextIsSelectable(true)
+            setPadding(40, 20, 40, 20)
+        }
+        val scroll = android.widget.ScrollView(this).apply { addView(tv) }
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle("Yousup sempat tertutup")
+            .setMessage("Salin teks ini lalu kirim ke Claude agar bisa diperbaiki.")
+            .setView(scroll)
+            .setPositiveButton("Salin") { _, _ ->
+                val cm = getSystemService(android.content.ClipboardManager::class.java)
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("crash", text))
+                android.widget.Toast.makeText(this, "Disalin", android.widget.Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Tutup", null)
+            .show()
     }
 
     override fun onNewIntent(intent: Intent) {
