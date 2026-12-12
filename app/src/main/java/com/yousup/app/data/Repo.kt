@@ -104,7 +104,7 @@ object Repo {
         if (!Page.isValid(page)) return null
         return {
             withContext(Dispatchers.IO) {
-                val p = ChannelTabInfo.getMoreItems(yt, tab, page)
+                val p = ChannelTabInfo.getMoreItems(yt, tab, page!!)
                 PageResult(p.items.entries(), nextTab(tab, p.nextPage))
             }
         }
