@@ -2,6 +2,7 @@ name: Build Yousup APK
 
 on:
   push:
+    paths-ignore: ["tools/**", ".github/workflows/probe.yml"]
   workflow_dispatch:
 
 permissions:
